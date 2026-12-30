@@ -205,6 +205,27 @@ def project_config():
     return cfg["SUPABASE_URL"], key
 
 
+@st.cache_data(ttl=90, show_spinner=False)
+def auth_available():
+    """Check the public Auth endpoint without sending any account information."""
+    import httpx
+
+    try:
+        url, key = project_config()
+        response = httpx.get(
+            url.rstrip("/") + "/auth/v1/settings",
+            headers={"apikey": key},
+            timeout=4.0,
+            follow_redirects=False,
+        )
+        if response.status_code != 200:
+            return False
+        settings = response.json()
+        return isinstance(settings, dict) and "external" in settings
+    except (KeyError, FileNotFoundError, ValueError, httpx.HTTPError):
+        return False
+
+
 def login():
     left, right = st.columns([1.1, 1], gap="large", vertical_alignment="center")
     with left:
@@ -213,7 +234,9 @@ def login():
         )
     with right, st.form("login", clear_on_submit=True):
         st.title("Masuk ke akun")
-        st.caption("Demo MSIB Batch 4 · Data sintetis. Masuk dengan akun uji yang terdaftar.")
+        st.caption("Demo MSIB Batch 4 · Data sintetis. Gunakan akun uji yang terdaftar.")
+        if not auth_available():
+            st.warning("Koneksi ke layanan masuk belum terkonfirmasi. Jika gagal masuk, coba lagi sebentar lagi.")
         m = st.text_input("Email", placeholder="Alamat email terdaftar")
         password = st.text_input("Kata sandi", type="password")
         if st.form_submit_button("Masuk", type="primary", width="stretch"):
