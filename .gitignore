@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/app.py
+!/ui.py
+!/reporting.py
+!/store.py
+!/ingest.py
+!/theme.css
+!/.streamlit/
+!/.streamlit/config.toml
+!/assets/
+!/assets/Inter_400Regular.ttf
+!/assets/Inter_700Bold.ttf
+!/assets/OFL.txt

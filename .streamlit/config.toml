@@ -1,0 +1,18 @@
+[theme]
+base="light"
+primaryColor="#07358F"
+backgroundColor="#F5F7FB"
+secondaryBackgroundColor="#FFFFFF"
+textColor="#12213D"
+font="sans serif"
+
+[server]
+maxUploadSize=50
+enableXsrfProtection=true
+
+[client]
+toolbarMode="minimal"
+showErrorDetails="none"
+
+[browser]
+gatherUsageStats=false
